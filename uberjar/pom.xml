@@ -24,14 +24,14 @@
 						<configuration>
 							<!-- <promoteTransitiveDependencies>true</promoteTransitiveDependencies> -->
 							<artifactSet>
-								<includes>
-									<include>fr.opensagres.xdocreport:*</include>
-								</includes>
+								<excludes>
+									<exclude>xerces:xercesImpl</exclude>
+								</excludes>
 							</artifactSet>
 							<transformers>
 								<transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
 							</transformers>
-							<createSourcesJar>true</createSourcesJar>
+							<createSourcesJar>false</createSourcesJar>
 						</configuration>
 					</execution>
 				</executions>

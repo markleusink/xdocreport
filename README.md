@@ -36,3 +36,14 @@ iText is a very powerful Java library for creating PDF. Our iText based converte
 Thus, people that would use and redistribute xdocreport with iText based converter will have to comply with the *LGPL license*. This is exactly what we do with our [XDocReport Samples](https://github.com/opensagres/xdocreport.samples).
 
 Which are licensed under *LGPL license* and not the *MIT License*.
+
+
+## Issue with Domino 14 / Java 17
+
+- Xerces is already on the classpath of Domino 14.0.0. By default XDocReport adds it as a dependency. I excluded it from the uberjar pom.xml file (and included all other dependencies)
+
+Build the uberjar from the terminal:
+- cd into /uberjar
+- run: 'mvn package -DskipTests'
+- uberjar is created in uberjar/xdocreport/target/
+

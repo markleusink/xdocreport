@@ -41,6 +41,10 @@ import fr.opensagres.xdocreport.document.preprocessor.AbstractXDocPreprocessor;
 import fr.opensagres.xdocreport.template.formatter.FieldsMetadata;
 import fr.opensagres.xdocreport.template.formatter.IDocumentFormatter;
 
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.parsers.SAXParser;
+import javax.xml.parsers.SAXParserFactory;
+
 /**
  * SAX preprocessor to modify XML entry with SAX.
  */
@@ -56,10 +60,26 @@ public abstract class SAXXDocPreprocessor
         try
         {
             XMLReader xmlReader = XMLReaderFactory.createXMLReader();
+
+
+
             //To avoid xxe security issue
             xmlReader.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
             xmlReader.setFeature("http://xml.org/sax/features/external-general-entities", false);
             xmlReader.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+
+
+            //can also use:
+            //SAXParserFactory factory = SAXParserFactory.newInstance();
+            // factory.setNamespaceAware(true);
+
+            //factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+            //factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+            //factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+
+            //SAXParser parser = factory.newSAXParser();
+            // XMLReader xmlReader = parser.getXMLReader();
+
             BufferedDocumentContentHandler<?> contentHandler =
                 createBufferedDocumentContentHandler( entryName, fieldsMetadata, formatter, sharedContext );
             xmlReader.setContentHandler( contentHandler );
@@ -76,7 +96,7 @@ public abstract class SAXXDocPreprocessor
 
             return false;
         }
-        catch ( SAXException e )
+        catch (SAXException | ParserConfigurationException e )
         {
             throw new XDocReportException( e );
         }
